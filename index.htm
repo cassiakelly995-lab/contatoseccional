@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contatos Secional OAB/SP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #222;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #003a70 0%, #005aad 100%);
+    color: #fff;
+    padding: 24px 32px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-circle {
+    width: 52px; height: 52px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; color: #003a70;
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+
+  header h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: .3px; }
+  header p  { font-size: .85rem; opacity: .8; margin-top: 2px; }
+
+  .header-right { margin-left: auto; text-align: right; font-size: .82rem; opacity: .7; }
+
+  .controls {
+    max-width: 1300px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 280px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 11px 16px 11px 42px;
+    border: 2px solid #d0d7e2;
+    border-radius: 10px;
+    font-size: .97rem;
+    background: #fff;
+    transition: border .2s;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: #005aad; }
+  .search-wrap .icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 1.1rem; color: #7a8fa6;
+  }
+
+  .filter-btn {
+    padding: 10px 18px;
+    border: 2px solid #d0d7e2;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: .88rem;
+    color: #444;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: #005aad;
+    background: #005aad;
+    color: #fff;
+  }
+
+  .count-badge {
+    background: #e8f0fe;
+    color: #005aad;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: .88rem;
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  .grid {
+    max-width: 1300px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .dept-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .dept-card:hover {
+    box-shadow: 0 6px 20px rgba(0,58,112,.13);
+    transform: translateY(-2px);
+  }
+
+  .dept-header {
+    background: #003a70;
+    color: #fff;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dept-header .dept-icon {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .dept-header h2 {
+    font-size: .95rem;
+    font-weight: 700;
+    flex: 1;
+    letter-spacing: .2px;
+  }
+  .dept-header .n { font-size: .8rem; opacity: .7; }
+  .dept-header .chevron { font-size: .75rem; transition: transform .25s; }
+  .dept-card.collapsed .chevron { transform: rotate(-90deg); }
+
+  .dept-body { padding: 0; }
+  .dept-card.collapsed .dept-body { display: none; }
+
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 18px;
+    border-bottom: 1px solid #f0f2f5;
+    transition: background .15s;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row:hover { background: #f7f9ff; }
+
+  .phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #005aad;
+    font-weight: 600;
+    font-size: .92rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .phone-link:hover { text-decoration: underline; }
+  .phone-icon { font-size: .85rem; }
+
+  .contact-name {
+    font-size: .85rem;
+    color: #555;
+    flex: 1;
+    padding-top: 1px;
+    line-height: 1.35;
+  }
+
+  .copy-btn {
+    background: none;
+    border: 1px solid #d0d7e2;
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-size: .75rem;
+    color: #7a8fa6;
+    white-space: nowrap;
+    transition: all .15s;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: #e8f0fe; border-color: #005aad; color: #005aad; }
+  .copy-btn.copied { background: #e6f9f0; border-color: #27ae60; color: #27ae60; }
+
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #7a8fa6;
+    font-size: 1.1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: .8rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 16px; }
+    header h1 { font-size: 1.1rem; }
+    .grid { padding: 0 12px; }
+    .controls { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">OAB</div>
+  <div>
+    <h1>Contatos Secional OAB/SP</h1>
+    <p>Ramais e contatos por departamento</p>
+  </div>
+  <div class="header-right">
+    SP — São Paulo<br>Secional
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="icon">🔍</span>
+    <input type="text" id="search" placeholder="Buscar departamento, ramal ou nome..." oninput="filterAll()">
+  </div>
+  <button class="filter-btn active" onclick="expandAll()">Expandir tudo</button>
+  <button class="filter-btn" onclick="collapseAll()">Recolher tudo</button>
+  <div class="count-badge" id="count-badge">Carregando...</div>
+</div>
+
+<div class="grid" id="grid"></div>
+<footer>OAB/SP Secional — Diretório interno de ramais</footer>
+
+<script>
+const CONTACTS = {"ADMINISTRAÇÃO":[{"telefone":"11-3249-6133","contato":""}],"CADASTRO":[{"telefone":"11 3249-3591","contato":"RODRIGO"},{"telefone":"11 3249-3593","contato":"Verônica"},{"telefone":"11 3249-3594","contato":"Ana Paula"},{"telefone":"11 3249-3595","contato":"Elaine"},{"telefone":"11 3249-3596","contato":""},{"telefone":"11 3249-3597","contato":"ALEF"},{"telefone":"11 3249-3598","contato":"Adriana Damião"},{"telefone":"11 3249-3599","contato":"Nicolas"},{"telefone":"11 3249-3601","contato":"Elizeti"},{"telefone":"11 3249-3602","contato":"KAIQUE - INSS"},{"telefone":"11 3249-3603","contato":"Adriana Rodrigues"}],"DASI":[{"telefone":"(11) 3349-7562","contato":""},{"telefone":"(11) 3349-7564","contato":""},{"telefone":"(11) 3349-7561","contato":"Nathália Dutra- Coordenadora DASI"}],"DGI (SGQ)":[{"telefone":"(11) 3249-3537","contato":""},{"telefone":"(11) 3249-3541","contato":""},{"telefone":"(11) 3249-3538","contato":""},{"telefone":"(11) 3249-3536","contato":"Maria Vitória- Consultora de Franca"},{"telefone":"(11) 3249-3539","contato":"Matheus"},{"telefone":"(11) 3249-3540","contato":""},{"telefone":"(11) 3249-3535","contato":"Thainá"}],"ESA":[{"telefone":"(11) 3346-6839","contato":""},{"telefone":"(11) 3346-6801","contato":"Adriano de Assis -Coordenador Geral"},{"telefone":"(11) 3346-6856","contato":""},{"telefone":"(11) 3346-6807","contato":""},{"telefone":"(11) 3346-6809","contato":""},{"telefone":"(11) 3346-6823","contato":"Arleide - Coordenadora academica"},{"telefone":"(11) 3346-6821","contato":""},{"telefone":"(11) 3346-6820","contato":""}],"FORÇA TAREFA":[{"telefone":"(11) 3349-7672","contato":""},{"telefone":"(11) 3349-7670","contato":""},{"telefone":"(11) 3349-7671","contato":""},{"telefone":"(11) 3349-7669","contato":""}],"GABINETE DOS TEDS":[{"telefone":"(11) 3349-7569","contato":""},{"telefone":"(11) 3349-7570","contato":""},{"telefone":"(11) 3349-7567","contato":"Marilda Leila Moreno - Gerente"},{"telefone":"(11) 3349-7521","contato":"Sandra Mara - Sup TED XXIII"},{"telefone":"(11) 3349-7568","contato":""},{"telefone":"(11) 3349-7688","contato":"Simone Aparecida Silva- Gerente TED II"},{"telefone":"(11) 3244-2192","contato":""},{"telefone":"(11) 3349-7650","contato":"Cleonice Silva - Gerente TED VI"}],"INSCRIÇÕES":[{"telefone":"11 3249-3605","contato":"LIVIA"},{"telefone":"11 3249-3606","contato":""},{"telefone":"11 3249-3607","contato":"LUIS"},{"telefone":"11 3249-3608","contato":"ROSANA"},{"telefone":"11 3249-3609","contato":"MARCIA"},{"telefone":"11 3249-3610","contato":""},{"telefone":"11 3249-3611","contato":"BETI"}],"MICROFILMAGEM":[{"telefone":"(11) 3249-3629","contato":""},{"telefone":"(11) 3249-3625","contato":""},{"telefone":"(11) 3249-3628","contato":""},{"telefone":"(11) 3249-3626","contato":""},{"telefone":"(11) 3249-3627","contato":""}],"PROTOCOLO":[{"telefone":"(11) 3249-3612","contato":""},{"telefone":"(11) 3249-3613","contato":""},{"telefone":"(11) 3249-3615","contato":""},{"telefone":"(11) 3249-3614","contato":""}],"R.H":[{"telefone":"11 3249-6110","contato":"ELIANA FEDERICE"},{"telefone":"11 3249-6111","contato":"CLODOALDO"},{"telefone":"11 3249-6112","contato":"ELIANA LIMA"},{"telefone":"11 3249-6113","contato":"MARLON ( SELEÇÃO )"},{"telefone":"11 3249-6101","contato":"ADRIANA"},{"telefone":"11 3249-6117","contato":"GISELE"},{"telefone":"11 3244-2026","contato":"CELULAR"},{"telefone":"(11) 3249-6119","contato":"Administração"},{"telefone":"(11) 3249-6103","contato":"ANDREIA (FÉRIAS)"},{"telefone":"(11) 3249-3632","contato":"BENEFICIOS"},{"telefone":"(11) 3249-6107","contato":""},{"telefone":"(11) 3249-6114","contato":"SELEÇÃO"},{"telefone":"(11) 3249-6108","contato":""},{"telefone":"(11) 3249-6105","contato":"Administração"},{"telefone":"(11) 3249-6104","contato":"BENEFICIOS"},{"telefone":"(11) 3244-2060","contato":""},{"telefone":"(11) 3249-3631","contato":""}],"ADVOCACIA DATIVA":[{"telefone":"(11) 3349-7607","contato":"Simone"},{"telefone":"(11) 3349-7613","contato":""},{"telefone":"(11) 3349-7612","contato":""}],"CAMARAS RECURSAIS":[{"telefone":"(11) 3349-7582","contato":"Ana Paula Moreira Rodrigues - Supervisora"},{"telefone":"(11) 3349-7588","contato":"Vivian da Silva Garbim - Gerente"},{"telefone":"(11) 3349-7592","contato":"Mayara Firmino Bispo - Assistente de liderança"}],"CONTROLADORIA":[{"telefone":"(11) 3249-6172","contato":"Enderson - Coordenador"},{"telefone":"(11) 3249-6165","contato":"Joice Anne - Coordenadora"},{"telefone":"(11) 3249-6163","contato":"Josefa Mart - Supervisora"},{"telefone":"(11) 3249-6158","contato":""},{"telefone":"(11) 3249-6170","contato":"Rodrigo Colombani - Gerente"},{"telefone":"(11) 3249-6149","contato":""},{"telefone":"(11) 3249-6167","contato":""},{"telefone":"(11) 3249-6146","contato":""}],"EXAME":[{"telefone":"(11) 3249-3567","contato":""},{"telefone":"(11) 3249-3566","contato":""},{"telefone":"(11) 3249-3568","contato":""},{"telefone":"(11) 3249-3565","contato":""},{"telefone":"(11) 3249-3564","contato":"Vagner Bezerra Santana - Gerente"}],"FINANCEIRO":[{"telefone":"11 3249-6131","contato":"CONTAS A RECEBER"},{"telefone":"11 3249-6102","contato":"CONTAS A RECEBER"},{"telefone":"11 3249-6136","contato":"CONTAS A PAGAR"},{"telefone":"11 3249-6126","contato":"CONTAS A RECEBER"},{"telefone":"11 3249-6127","contato":"CONTAS A RECEBER"},{"telefone":"11 3249-6130","contato":"CONTAS A RECEBER"},{"telefone":"(11) 3249-6128","contato":"CONTAS A PAGAR"},{"telefone":"(11) 3249-6138","contato":"CONTAS A PAGAR"},{"telefone":"(11) 3249-6132","contato":"CONTAS A RECEBER"},{"telefone":"(11) 3249-6125","contato":"CONTAS A RECEBER"},{"telefone":"(11) 3249-6129","contato":"CONTAS A PAGAR"},{"telefone":"(11) 3249-6139","contato":"CONTAS A RECEBER"},{"telefone":"(11) 3249-6134","contato":"CONTAS A RECEBER"},{"telefone":"(11) 3249-6131","contato":"Adriana"},{"telefone":"(11) 3249-6139","contato":"Raiane"}],"NÚCLEOS":[{"telefone":"(11) 3346-6852","contato":""}],"OUVIDORIA":[{"telefone":"(11) 3249-3530","contato":"Monica Sanatore - Gerente da Ouvidoria"},{"telefone":"(11) 3249-3529","contato":""},{"telefone":"(11) 3249-3531","contato":""},{"telefone":"(11) 3249-3533","contato":""},{"telefone":"(11) 3249-3528","contato":""},{"telefone":"(11) 3249-3532","contato":""},{"telefone":"(11) 3249-3527","contato":""}],"PÓS":[{"telefone":"(11) 3346-6808","contato":""}],"RECORTE DIGITAL":[{"telefone":"11 3185-6963","contato":""}],"RPA":[{"telefone":"11 99382-6467","contato":"PATRICIA"}],"RESGATE":[{"telefone":"(11) 3291-8212","contato":"Comissão de resgate da memória da OAB"}],"SINAD":[{"telefone":"(11) 3249-3542","contato":""},{"telefone":"(11) 3249-3549","contato":""},{"telefone":"(11) 3249-3556","contato":""},{"telefone":"(11) 3249-3547","contato":""},{"telefone":"(11) 3249-3557","contato":""},{"telefone":"(11) 3249-3546","contato":"IONA"},{"telefone":"(11) 3249-3553","contato":"PATRICIA"},{"telefone":"(11) 3291-8328","contato":"Elen Marçal - Lider do SINAD"},{"telefone":"(11) 3249-3544","contato":""}],"T.I":[{"telefone":"11 2571-8740","contato":"VINICIUS"},{"telefone":"11 2571-8737","contato":"ADEILSON"},{"telefone":"11 2571-8760","contato":""},{"telefone":"(11) 2571-8732","contato":"AUGUSTO"},{"telefone":"11 2571-8744","contato":"ROBERTO"}],"ALMOXARIFADO":[{"telefone":"(11) 3349-7558","contato":""},{"telefone":"(11) 3349-7597","contato":""},{"telefone":"(11) 3349-7599","contato":""}],"CENTRAL":[{"telefone":"(11) 3249-3505","contato":""},{"telefone":"(11) 3249-3504","contato":""},{"telefone":"(11) 3249-3503","contato":""}],"CORREGEDORIA TED":[{"telefone":"(11) 3349-7701","contato":""},{"telefone":"(11) 3244-2179","contato":""},{"telefone":"(11) 3349-7702","contato":""}],"CULTURAL":[{"telefone":"(11) 3291-4879","contato":"Everton Simon - Gerente"},{"telefone":"(11) 3249-3521","contato":""},{"telefone":"(11) 3249-3524","contato":""},{"telefone":"(11) 3249-3514","contato":""},{"telefone":"(11) 3249-3525","contato":""},{"telefone":"(11) 3249-3519","contato":""},{"telefone":"(11) 3249-3515","contato":""},{"telefone":"(11) 3249-3516","contato":""},{"telefone":"(11) 3249-3517","contato":""},{"telefone":"(11) 3249-3518","contato":""},{"telefone":"(11) 3249-3523","contato":""},{"telefone":"(11) 3249-3522","contato":""}],"ENGENHARIA":[{"telefone":"(11) 3349-7540","contato":""},{"telefone":"(11) 3349-7529","contato":""},{"telefone":"(11) 3349-7528","contato":""},{"telefone":"(11) 3349-7531","contato":""},{"telefone":"(11) 3349-7537","contato":""},{"telefone":"(11) 3349-7535","contato":""},{"telefone":"(11) 3349-7536","contato":""},{"telefone":"(11) 3349-7527","contato":""},{"telefone":"(11) 3349-7534","contato":""},{"telefone":"(11) 3349-7541","contato":""},{"telefone":"(11) 3349-7538","contato":""},{"telefone":"(11) 3349-7539","contato":""},{"telefone":"(11) 3349-7530","contato":""},{"telefone":"(11) 3349-7542","contato":""}],"HELPDESK":[{"telefone":"(11) 2571-8732","contato":"Augusto Susco - Coord de Suporte"},{"telefone":"11 2571-8737","contato":""},{"telefone":"11 2571-8738","contato":""},{"telefone":"11 2571-8739","contato":""},{"telefone":"11 2571-8740","contato":""},{"telefone":"(11) 2571-8760","contato":""}],"JURIDICO":[{"telefone":"11 94119-1313","contato":"Karina - Jurídico Secional"},{"telefone":"11 96996-1812","contato":"Mariane Françoso - Jurídico Secional"}],"LOGISTICA":[{"telefone":"(11) 3249-6182","contato":""},{"telefone":"(11) 3249-6178","contato":""},{"telefone":"(11) 3249-6183","contato":""},{"telefone":"(11) 3249-6179","contato":""},{"telefone":"(11) 3249-6181","contato":""},{"telefone":"(11) 3249-6180","contato":""}],"PABX-OAB/SP":[{"telefone":"11 3291-3777","contato":""}],"PRERROGATIVAS":[{"telefone":"(11) 3349-7504","contato":"Israel"},{"telefone":"(11) 3349-7506","contato":"Leonardo"},{"telefone":"(11) 3349-7508","contato":"Marcelo"},{"telefone":"(11) 3349-7505","contato":"Pedro"},{"telefone":"(11) 3349-7507","contato":"Rafael"},{"telefone":"(11) 3349-7503","contato":"Samira"},{"telefone":"(11) 3349-7510","contato":"Roberta"},{"telefone":"(11) 3855-2036","contato":""}],"SETOR FISCAL":[{"telefone":"11 3249-6850","contato":"JOICE"},{"telefone":"11 3249-6150","contato":"IGOR"},{"telefone":"11 3249-6173","contato":"LETICIA"},{"telefone":"11 3249-6156","contato":"POLINE"}],"SOCIEDADES":[{"telefone":"11 3249-3583","contato":"ALICE"},{"telefone":"11 3249-3585","contato":"Felipe"},{"telefone":"11 3249-3571","contato":"José Franklin Ferreira - Coord Soc."},{"telefone":"11 3249-3572","contato":""},{"telefone":"11 3249-3569","contato":""},{"telefone":"11 3249-3574","contato":""}],"SUBSEÇÕES":[{"telefone":"11 3349-7540","contato":"RAPHAEL"},{"telefone":"11 3111-3280","contato":"KELLY"},{"telefone":"11 3349-7533","contato":"VERONICA"},{"telefone":"11 3111-3281","contato":"RICARDO"},{"telefone":"11 3111-3283","contato":"PATRICIA"},{"telefone":"11 3111-3284","contato":"MILENA"},{"telefone":"11 3111-3285","contato":"JULIA"},{"telefone":"11 3111-3286","contato":"ANA PAULA"},{"telefone":"11 3111-3282","contato":"ALANA"}]};
+
+const ICONS = {
+  'ADMINISTRAÇÃO':'🏛️','CADASTRO':'📋','DASI':'📊','DGI (SGQ)':'📐','ESA':'🎓',
+  'FORÇA TAREFA':'⚡','GABINETE DOS TEDS':'⚖️','INSCRIÇÕES':'✍️','MICROFILMAGEM':'🎞️',
+  'PROTOCOLO':'📬','R.H':'👥','ADVOCACIA DATIVA':'🏛️','CAMARAS RECURSAIS':'⚖️',
+  'CONTROLADORIA':'📈','EXAME':'📝','FINANCEIRO':'💰','NÚCLEOS':'🔗','OUVIDORIA':'📢',
+  'PÓS':'🎓','RECORTE DIGITAL':'✂️','RPA':'🤖','RESGATE':'🏺','SINAD':'💻',
+  'T.I':'🖥️','ALMOXARIFADO':'📦','CENTRAL':'☎️','CORREGEDORIA TED':'⚖️','CULTURAL':'🎭',
+  'ENGENHARIA':'🔧','HELPDESK':'🛠️','JURIDICO':'⚖️','LOGISTICA':'🚚','PABX-OAB/SP':'📞',
+  'PRERROGATIVAS':'🛡️','SETOR FISCAL':'📑','SOCIEDADES':'🏢','SUBSEÇÕES':'🗺️'
+};
+
+function formatPhone(raw) {
+  return raw.trim();
+}
+
+function makePhoneHref(tel) {
+  return 'tel:+55' + tel.replace(/\D/g,'');
+}
+
+function renderGrid(filter='') {
+  const grid = document.getElementById('grid');
+  const q = filter.toLowerCase().trim();
+  let visibleDepts = 0;
+
+  grid.innerHTML = '';
+
+  Object.entries(CONTACTS).sort((a,b)=>a[0].localeCompare(b[0],'pt')).forEach(([dept, contacts]) => {
+    const matchedContacts = q ? contacts.filter(c =>
+      dept.toLowerCase().includes(q) ||
+      c.telefone.toLowerCase().includes(q) ||
+      c.contato.toLowerCase().includes(q)
+    ) : contacts;
+
+    if (matchedContacts.length === 0) return;
+    visibleDepts++;
+
+    const card = document.createElement('div');
+    card.className = 'dept-card';
+
+    const icon = ICONS[dept] || '📁';
+    const header = document.createElement('div');
+    header.className = 'dept-header';
+    header.innerHTML = `
+      <div class="dept-icon">${icon}</div>
+      <h2>${dept}</h2>
+      <span class="n">${matchedContacts.length} ramal${matchedContacts.length!==1?'is':''}</span>
+      <span class="chevron">▼</span>
+    `;
+    header.onclick = () => card.classList.toggle('collapsed');
+
+    const body = document.createElement('div');
+    body.className = 'dept-body';
+
+    matchedContacts.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'contact-row';
+
+      const tel = formatPhone(c.telefone);
+      const nome = c.contato;
+
+      row.innerHTML = `
+        <a class="phone-link" href="${makePhoneHref(tel)}">
+          <span class="phone-icon">📞</span>${tel}
+        </a>
+        <span class="contact-name">${nome || '<em style="color:#bbb">—</em>'}</span>
+        <button class="copy-btn" onclick="copyPhone(this,'${tel}')">Copiar</button>
+      `;
+      body.appendChild(row);
+    });
+
+    card.appendChild(header);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+
+  if (visibleDepts === 0) {
+    grid.innerHTML = '<div class="no-results">😕 Nenhum resultado encontrado para "<strong>' + filter + '</strong>"</div>';
+  }
+
+  const total = Object.values(CONTACTS).reduce((s,c)=>s+c.length,0);
+  document.getElementById('count-badge').textContent =
+    q ? `${visibleDepts} depto${visibleDepts!==1?'s':''} encontrado${visibleDepts!==1?'s':''}` :
+    `${Object.keys(CONTACTS).length} deptos · ${total} ramais`;
+}
+
+function filterAll() {
+  renderGrid(document.getElementById('search').value);
+}
+
+function expandAll() {
+  document.querySelectorAll('.dept-card').forEach(c=>c.classList.remove('collapsed'));
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function collapseAll() {
+  document.querySelectorAll('.dept-card').forEach(c=>c.classList.add('collapsed'));
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function copyPhone(btn, tel) {
+  navigator.clipboard.writeText(tel).then(()=>{
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='Copiar'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+renderGrid();
+</script>
+</body>
+</html>
