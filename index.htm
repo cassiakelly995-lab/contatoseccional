@@ -3,82 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contatos — Secional OAB/SP</title>
+<title>Contatos — OAB/SP Secional</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f5f6f8;
-  --surface:#fff;
-  --surface2:#f8f9fb;
-  --border:#e4e7ec;
-  --border2:#d0d5dd;
-  --text:#101828;
-  --muted:#667085;
-  --subtle:#98a2b3;
-  --accent:#003a70;
-  --accent2:#005aad;
-  --accent-light:#e8f0fe;
-  --accent-text:#003a70;
-  --green:#027a48;
-  --green-bg:#ecfdf3;
-  --radius:10px;
-  --radius-lg:14px;
-  --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
-  --shadow-md:0 4px 8px -2px rgba(16,24,40,.08),0 2px 4px -2px rgba(16,24,40,.04);
+  /* Azul marinho institucional */
+  --navy-950:#040d1a;
+  --navy-900:#071428;
+  --navy-800:#0c2347;
+  --navy-700:#0f3166;
+  --navy-600:#163d7f;
+  --navy-500:#1a4a99;
+  --navy-400:#2d62c0;
+  --navy-300:#5585d6;
+
+  /* Prata fria */
+  --silver-50:#f8f9fc;
+  --silver-100:#eef0f5;
+  --silver-200:#dde1eb;
+  --silver-300:#c3c9d9;
+  --silver-400:#9aa3bb;
+  --silver-500:#727d99;
+  --silver-600:#545f7a;
+  --silver-700:#3d4760;
+  --silver-800:#252d44;
+
+  /* Verde confirmação */
+  --emerald:#00875a;
+  --emerald-light:#e6f5ef;
+  --emerald-border:#9fd8c0;
+
+  /* Sistema */
+  --bg:var(--silver-100);
+  --surface:#ffffff;
+  --surface2:var(--silver-50);
+  --border:var(--silver-200);
+  --border2:var(--silver-300);
+  --text:var(--navy-900);
+  --text2:var(--navy-700);
+  --muted:var(--silver-600);
+  --subtle:var(--silver-400);
+
+  --radius:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+  --shadow-card:0 1px 3px rgba(7,20,40,.06),0 1px 2px rgba(7,20,40,.04);
+  --shadow-hover:0 4px 12px rgba(7,20,40,.10),0 2px 5px rgba(7,20,40,.06);
+  --t:.16s ease
 }
+
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;
-    --border:#30363d;--border2:#444c56;
-    --text:#e6edf3;--muted:#8b949e;--subtle:#6e7681;
-    --accent:#4493f8;--accent2:#388bfd;
-    --accent-light:#1c2a4a;--accent-text:#4493f8;
-    --green:#3fb950;--green-bg:#0d2d1a;
-    --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 8px rgba(0,0,0,.4)
+    --bg:#080e1c;
+    --surface:#0d1629;
+    --surface2:#111d36;
+    --border:#1a2844;
+    --border2:#243358;
+    --text:#dde4f0;
+    --text2:#94a8d0;
+    --muted:#5a6e99;
+    --subtle:#384d75;
+    --shadow-card:0 1px 3px rgba(0,0,0,.4);
+    --shadow-hover:0 4px 12px rgba(0,0,0,.5)
   }
 }
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans','Inter',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;font-size:14px;line-height:1.5
+}
 
 /* ── HEADER ── */
 .header{
-  background:var(--accent);
-  color:#fff;
-  padding:0 32px;
-  display:flex;align-items:center;gap:20px;height:64px;
-  position:sticky;top:0;z-index:200;
-  border-bottom:1px solid rgba(255,255,255,.08)
+  background:var(--navy-900);
+  border-bottom:1px solid var(--navy-800);
+  padding:0 40px;
+  display:flex;align-items:center;gap:0;
+  height:64px;
+  position:sticky;top:0;z-index:300
 }
-.header-logo{
-  font-size:15px;font-weight:600;letter-spacing:.5px;
-  padding:6px 12px;border:1.5px solid rgba(255,255,255,.35);
-  border-radius:8px;white-space:nowrap;flex-shrink:0
+.header-left{
+  display:flex;align-items:center;gap:16px;
+  padding-right:24px;
+  border-right:1px solid rgba(255,255,255,.08)
 }
-.header-title{font-size:15px;font-weight:500;opacity:.9}
-.header-sep{width:1px;height:24px;background:rgba(255,255,255,.2);flex-shrink:0}
-.header-sub{font-size:12px;opacity:.55;margin-left:auto;white-space:nowrap}
+.header-crest{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0
+}
+.header-id{display:flex;flex-direction:column}
+.header-oab{
+  font-size:15px;font-weight:600;color:#fff;
+  letter-spacing:.4px;line-height:1.1
+}
+.header-sp{
+  font-size:10px;color:rgba(255,255,255,.35);
+  letter-spacing:2px;text-transform:uppercase;font-weight:500
+}
+.header-title{
+  padding-left:24px;
+  font-size:13px;font-weight:400;color:rgba(255,255,255,.5);
+  letter-spacing:.2px
+}
+.header-right{
+  margin-left:auto;display:flex;align-items:center;gap:12px
+}
+.header-pill{
+  font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  padding:4px 12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;color:rgba(255,255,255,.35);font-weight:500
+}
+#header-date{font-size:11px;color:rgba(255,255,255,.25)}
 
 /* ── TOOLBAR ── */
 .toolbar{
-  position:sticky;top:64px;z-index:100;
+  position:sticky;top:64px;z-index:200;
   background:var(--bg);
   border-bottom:1px solid var(--border);
-  padding:12px 32px;
+  padding:12px 40px;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap
 }
-.search-wrap{position:relative;flex:1 1 260px;max-width:420px}
+.search-wrap{position:relative;flex:1 1 280px;max-width:440px}
 .search-wrap input{
   width:100%;height:38px;
-  padding:0 12px 0 38px;
+  padding:0 36px 0 40px;
   border:1px solid var(--border2);border-radius:var(--radius);
   background:var(--surface);color:var(--text);
   font-size:13.5px;font-family:inherit;outline:none;
-  transition:border-color .15s,box-shadow .15s
+  box-shadow:var(--shadow-card);
+  transition:border-color var(--t),box-shadow var(--t)
 }
-.search-wrap input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(0,90,173,.12)}
+.search-wrap input:focus{
+  border-color:var(--navy-500);
+  box-shadow:0 0 0 3px rgba(26,74,153,.12)
+}
 .search-wrap input::placeholder{color:var(--subtle)}
-.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--subtle);font-size:15px;pointer-events:none}
+.si{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--subtle);font-size:14px;pointer-events:none
+}
+.clear-x{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--subtle);cursor:pointer;
+  font-size:14px;padding:2px;display:none;
+  transition:color var(--t);line-height:1
+}
+.clear-x:hover{color:var(--text)}
+.clear-x.on{display:block}
+
 .btn-group{display:flex;gap:6px}
 .btn{
   height:38px;padding:0 14px;
@@ -86,313 +167,497 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   background:var(--surface);color:var(--muted);
   font-size:12.5px;font-family:inherit;font-weight:500;
   cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  transition:all .15s;white-space:nowrap
+  transition:all var(--t);white-space:nowrap;
+  box-shadow:var(--shadow-card)
 }
-.btn:hover{border-color:var(--accent2);color:var(--accent2);background:var(--accent-light)}
-.btn.active{border-color:var(--accent2);color:var(--accent2);background:var(--accent-light)}
-.toolbar-stats{
-  margin-left:auto;display:flex;gap:16px;
-  font-size:12px;color:var(--muted);align-items:center
+.btn:hover{border-color:var(--navy-400);color:var(--navy-500)}
+.btn.on{
+  border-color:var(--navy-600);color:#fff;
+  background:var(--navy-700);box-shadow:none
 }
-.stat-pill{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:4px 12px;
-  font-size:12px;color:var(--muted);font-weight:500
-}
-.stat-pill strong{color:var(--text)}
 
-/* ── FILTER CHIPS ── */
+.toolbar-stats{margin-left:auto;display:flex;gap:8px}
+.stat-badge{
+  height:28px;padding:0 12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;font-size:11.5px;color:var(--muted);
+  display:flex;align-items:center;gap:5px;
+  box-shadow:var(--shadow-card)
+}
+.stat-badge strong{color:var(--text2);font-weight:600}
+.stat-badge.wpp-badge{
+  border-color:var(--emerald-border);
+  color:var(--emerald)
+}
+.stat-badge.wpp-badge strong{color:var(--emerald)}
+
+/* ── CHIPS ── */
 .chips-bar{
   background:var(--bg);
-  padding:8px 32px;
+  padding:8px 40px;
   border-bottom:1px solid var(--border);
-  display:flex;gap:6px;flex-wrap:wrap;align-items:center
+  display:flex;gap:5px;flex-wrap:wrap;align-items:center
 }
 .chip{
-  height:28px;padding:0 12px;
+  height:28px;padding:0 13px;
   border:1px solid var(--border);border-radius:20px;
   background:var(--surface);color:var(--muted);
   font-size:12px;font-weight:500;cursor:pointer;
-  transition:all .15s;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:5px
+  transition:all var(--t);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;
+  box-shadow:var(--shadow-card)
 }
-.chip:hover{border-color:var(--accent2);color:var(--accent2)}
-.chip.active{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.chip-count{
-  font-size:10px;opacity:.75;
-  background:rgba(255,255,255,.2);
-  border-radius:10px;padding:1px 5px;min-width:18px;text-align:center
+.chip:hover{border-color:var(--navy-400);color:var(--navy-500)}
+.chip.on{
+  background:var(--navy-800);border-color:var(--navy-700);
+  color:rgba(255,255,255,.85);box-shadow:none
 }
-.chip:not(.active) .chip-count{background:var(--bg);color:var(--subtle)}
+.chip-n{
+  font-size:10px;border-radius:10px;
+  padding:1px 5px;min-width:16px;text-align:center;
+  background:rgba(255,255,255,.15);color:rgba(255,255,255,.5)
+}
+.chip:not(.on) .chip-n{background:var(--silver-100);color:var(--subtle)}
+
+/* ── WPP BAR ── */
+.wpp-bar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:10px 40px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap
+}
+.wpp-bar-note{
+  flex:1;font-size:12px;color:var(--muted);
+  display:flex;align-items:center;gap:8px
+}
+.wpp-bar-note b{color:var(--text2);font-weight:600}
+.btn-wpp{
+  height:34px;padding:0 16px;
+  border:1px solid var(--emerald-border);border-radius:var(--radius);
+  background:var(--emerald-light);color:var(--emerald);
+  font-size:12.5px;font-family:inherit;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  transition:all var(--t);white-space:nowrap
+}
+.btn-wpp:hover{background:var(--emerald);color:#fff}
+
+/* ── LEGEND ── */
+.legend{
+  background:var(--surface2);
+  border-bottom:1px solid var(--border);
+  padding:7px 40px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap
+}
+.legend-l{
+  font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--subtle);margin-right:4px
+}
+.legend-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:11.5px;color:var(--muted);font-weight:400
+}
+.ldot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  background:var(--border2)
+}
+.ldot.wpp{background:var(--emerald)}
 
 /* ── MAIN ── */
-.main{max-width:1400px;margin:0 auto;padding:24px 32px 48px}
+.main{max-width:1440px;margin:0 auto;padding:24px 40px 64px}
+
+/* ── LETTER DIVIDER ── */
+.letter-div{
+  grid-column:1/-1;
+  display:flex;align-items:center;gap:14px;
+  padding:8px 0 4px;
+}
+.letter-char{
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--silver-400);width:18px;flex-shrink:0;line-height:1
+}
+.letter-rule{flex:1;height:1px;background:var(--border)}
 
 /* ── GRID ── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
 
 /* ── CARD ── */
 .card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);overflow:hidden;
-  box-shadow:var(--shadow);
-  transition:box-shadow .2s,border-color .2s
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-card);
+  transition:box-shadow var(--t),border-color var(--t)
 }
-.card:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
+.card:hover{box-shadow:var(--shadow-hover);border-color:var(--border2)}
+
 .card-head{
   padding:12px 16px;
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:11px;
   cursor:pointer;user-select:none;
   border-bottom:1px solid transparent;
-  transition:border-color .15s,background .15s
+  transition:background var(--t),border-color var(--t)
 }
-.card:not(.collapsed) .card-head{border-color:var(--border)}
+.card:not(.col) .card-head{border-color:var(--border)}
 .card-head:hover{background:var(--surface2)}
-.dept-badge{
-  width:32px;height:32px;border-radius:8px;
-  background:var(--accent-light);color:var(--accent-text);
+
+.dept-icon{
+  width:34px;height:34px;border-radius:var(--radius);
+  background:var(--navy-800);
   display:flex;align-items:center;justify-content:center;
   font-size:15px;flex-shrink:0
 }
-.dept-name{flex:1;font-size:13px;font-weight:600;color:var(--text)}
-.dept-meta{display:flex;align-items:center;gap:8px}
-.badge-count{
+@media(prefers-color-scheme:dark){
+  .dept-icon{background:var(--navy-700)}
+}
+.dept-name{flex:1;font-size:13px;font-weight:600;color:var(--text);letter-spacing:.1px}
+.dept-meta{display:flex;align-items:center;gap:7px}
+.m-count{
   font-size:11px;font-weight:500;
   background:var(--surface2);color:var(--muted);
   border:1px solid var(--border);border-radius:20px;
-  padding:2px 8px
+  padding:2px 9px
 }
+.m-wpp{
+  font-size:10.5px;font-weight:600;
+  background:var(--emerald-light);color:var(--emerald);
+  border:1px solid var(--emerald-border);border-radius:20px;
+  padding:2px 8px;display:none
+}
+.m-wpp.on{display:inline-block}
 .chevron{
-  color:var(--subtle);font-size:11px;
-  transition:transform .2s;margin-left:4px
+  color:var(--subtle);font-size:10px;
+  transition:transform var(--t);
+  margin-left:2px;flex-shrink:0
 }
-.card.collapsed .chevron{transform:rotate(-90deg)}
+.card.col .chevron{transform:rotate(-90deg)}
 
 .card-body{overflow:hidden}
-.card.collapsed .card-body{display:none}
+.card.col .card-body{display:none}
 
-.contact-row{
+/* ── ROW ── */
+.row{
   display:flex;align-items:center;gap:10px;
   padding:9px 16px;border-bottom:1px solid var(--border);
-  transition:background .1s
+  transition:background var(--t);
+  position:relative
 }
-.contact-row:last-child{border-bottom:none}
-.contact-row:hover{background:var(--surface2)}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--surface2)}
+.row.wpp-yes{
+  border-left:2px solid var(--emerald);
+  padding-left:14px
+}
+.row.wpp-yes:hover{background:var(--emerald-light)}
 
-.phone-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.phone-icon-wrap{
+.ph-col{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.ph-top{display:flex;align-items:center;gap:7px}
+.ph-icon{
   width:26px;height:26px;border-radius:6px;
-  background:var(--green-bg);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0
+  background:var(--silver-100);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0
 }
-.phone-icon{font-size:12px;color:var(--green)}
-.phone-num{
-  font-size:12.5px;font-weight:500;color:var(--accent2);
+.row.wpp-yes .ph-icon{background:var(--emerald-light)}
+.ph-num{
+  font-size:12.5px;font-weight:600;
+  color:var(--navy-600);
   text-decoration:none;white-space:nowrap;
-  font-variant-numeric:tabular-nums
+  font-variant-numeric:tabular-nums;letter-spacing:-.1px
 }
-.phone-num:hover{text-decoration:underline}
-.contact-name{
+@media(prefers-color-scheme:dark){.ph-num{color:var(--navy-300)}}
+.ph-num:hover{text-decoration:underline}
+.wpp-label{
+  font-size:10px;font-weight:500;color:var(--emerald);
+  display:none;align-items:center;gap:4px;letter-spacing:.2px
+}
+.row.wpp-yes .wpp-label{display:flex}
+.wpp-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--emerald);
+  animation:p 2.2s ease-in-out infinite
+}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+
+.c-name{
   flex:1;font-size:12px;color:var(--muted);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0
 }
-.contact-name.has-name{color:var(--text)}
+.c-name.named{color:var(--text2);font-weight:500}
+
+.row-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+
 .copy-btn{
-  flex-shrink:0;
   height:26px;padding:0 9px;
   border:1px solid var(--border);border-radius:6px;
   background:transparent;color:var(--subtle);
   font-size:11px;font-family:inherit;font-weight:500;
   cursor:pointer;white-space:nowrap;
-  transition:all .15s;display:flex;align-items:center;gap:4px
+  transition:all var(--t);display:flex;align-items:center;gap:3px
 }
-.copy-btn:hover{border-color:var(--accent2);color:var(--accent2);background:var(--accent-light)}
-.copy-btn.ok{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.copy-btn:hover{border-color:var(--navy-400);color:var(--navy-500)}
+.copy-btn.ok{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-light)}
+
+.wpp-btn{
+  width:26px;height:26px;
+  border:1px solid var(--border);border-radius:6px;
+  background:transparent;color:var(--subtle);
+  font-size:13px;cursor:pointer;
+  transition:all var(--t);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;text-decoration:none
+}
+.wpp-btn:hover{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-light);transform:scale(1.08)}
+.wpp-btn.yes{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-light)}
+.wpp-btn.no{border-color:var(--border2);color:var(--subtle);opacity:.5}
 
 /* ── EMPTY ── */
 .empty{
-  grid-column:1/-1;padding:64px 32px;text-align:center;
-  color:var(--muted);font-size:15px
+  grid-column:1/-1;padding:72px 32px;text-align:center
 }
-.empty-icon{font-size:40px;display:block;margin-bottom:16px;opacity:.4}
+.empty-icon{font-size:36px;opacity:.25;display:block;margin-bottom:14px}
+.empty-title{font-size:15px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.empty-sub{font-size:13px;color:var(--subtle)}
 
-/* ── FLOATING COUNT ── */
-#fab-count{
+/* ── FAB ── */
+#fab{
   position:fixed;bottom:24px;right:24px;
-  background:var(--accent);color:#fff;
-  border-radius:20px;padding:8px 16px;
+  background:var(--navy-800);color:rgba(255,255,255,.8);
+  border-radius:22px;padding:9px 18px;
   font-size:12px;font-weight:500;
-  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  box-shadow:0 4px 16px rgba(7,20,40,.3);
   pointer-events:none;opacity:0;
-  transition:opacity .3s
+  transition:opacity .25s,transform .25s;
+  transform:translateY(6px)
 }
-#fab-count.show{opacity:1}
+#fab.on{opacity:1;transform:translateY(0)}
 
-@media(max-width:640px){
-  .header{padding:0 16px;height:56px}
-  .toolbar{padding:10px 16px}
-  .chips-bar{padding:8px 16px}
-  .main{padding:16px 16px 48px}
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .header,.toolbar,.chips-bar,.legend,.wpp-bar,.main{padding-left:18px;padding-right:18px}
+  .toolbar{top:64px}
+  .grid{grid-template-columns:1fr}
   .toolbar-stats{display:none}
+  #header-date{display:none}
 }
 </style>
 </head>
 <body>
 
 <header class="header">
-  <div class="header-logo">OAB/SP</div>
-  <div class="header-sep"></div>
-  <span class="header-title">Contatos Secional</span>
-  <span class="header-sub">São Paulo — SP</span>
+  <div class="header-left">
+    <div class="header-crest">⚖️</div>
+    <div class="header-id">
+      <div class="header-oab">OAB / SP</div>
+      <div class="header-sp">Secional</div>
+    </div>
+  </div>
+  <span class="header-title">Contatos internos</span>
+  <div class="header-right">
+    <span class="header-pill">Uso restrito</span>
+    <span id="header-date"></span>
+  </div>
 </header>
 
 <div class="toolbar">
   <div class="search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="search" placeholder="Buscar departamento, ramal ou nome..." autocomplete="off" oninput="applyFilters()">
+    <span class="si">🔍</span>
+    <input id="search" type="text" placeholder="Buscar departamento, ramal ou nome…" autocomplete="off" oninput="onSearch(this)">
+    <button class="clear-x" id="cx" onclick="clearS()">✕</button>
   </div>
   <div class="btn-group">
-    <button class="btn" id="btn-expand" onclick="expandAll()">
-      <span>⊞</span> Expandir
-    </button>
-    <button class="btn" id="btn-collapse" onclick="collapseAll()">
-      <span>⊟</span> Recolher
-    </button>
+    <button class="btn" id="btn-exp" onclick="expandAll()">⊞ Expandir</button>
+    <button class="btn" id="btn-col" onclick="collapseAll()">⊟ Recolher</button>
   </div>
   <div class="toolbar-stats">
-    <span class="stat-pill"><strong id="stat-depts">37</strong> departamentos</span>
-    <span class="stat-pill"><strong id="stat-ramais">254</strong> ramais</span>
+    <div class="stat-badge"><strong id="sd">37</strong> departamentos</div>
+    <div class="stat-badge"><strong id="sr">0</strong> ramais</div>
+    <div class="stat-badge wpp-badge" id="sw" style="display:none">✅ <strong id="swn">0</strong> WhatsApp</div>
   </div>
 </div>
 
 <div class="chips-bar" id="chips-bar"></div>
 
+<div class="wpp-bar">
+  <div class="wpp-bar-note">
+    💬 Clique em <b>💬</b> em cada ramal para verificar o WhatsApp — ou verifique todos de uma vez:
+  </div>
+  <button class="btn-wpp" onclick="checkAll()">Verificar todos os ramais</button>
+</div>
+
+<div class="legend">
+  <span class="legend-l">Legenda</span>
+  <div class="legend-item"><div class="ldot wpp"></div> WhatsApp confirmado</div>
+  <div class="legend-item"><div class="ldot"></div> Não verificado / sem WhatsApp</div>
+</div>
+
 <div class="main">
   <div class="grid" id="grid"></div>
 </div>
 
-<div id="fab-count"></div>
+<div id="fab"></div>
 
 <script>
 const DATA = {"ADMINISTRAÇÃO":[{"t":"11-3249-6133","n":""},{"t":"(11) 3249-6100","n":""}],"ADVOCACIA DATIVA":[{"t":"(11) 3349-7607","n":"Simone"},{"t":"(11) 3349-7613","n":""},{"t":"(11) 3349-7612","n":""}],"ALMOXARIFADO":[{"t":"(11) 3349-7558","n":""},{"t":"(11) 3349-7597","n":""},{"t":"(11) 3349-7599","n":""}],"CADASTRO":[{"t":"11 3249-3591","n":"Rodrigo"},{"t":"11 3249-3593","n":"Verônica"},{"t":"11 3249-3594","n":"Ana Paula"},{"t":"11 3249-3595","n":"Elaine"},{"t":"11 3249-3596","n":""},{"t":"11 3249-3597","n":"Alef"},{"t":"11 3249-3598","n":"Adriana Damião"},{"t":"11 3249-3599","n":"Nicolas"},{"t":"11 3249-3601","n":"Elizeti"},{"t":"11 3249-3602","n":"Kaique — INSS"},{"t":"11 3249-3603","n":"Adriana Rodrigues"}],"CÂMARAS RECURSAIS":[{"t":"(11) 3349-7582","n":"Ana Paula Moreira — Supervisora"},{"t":"(11) 3349-7588","n":"Vivian da Silva Garbim — Gerente"},{"t":"(11) 3349-7592","n":"Mayara Firmino — Assistente de liderança"}],"CENTRAL":[{"t":"(11) 3249-3505","n":""},{"t":"(11) 3249-3504","n":""},{"t":"(11) 3249-3503","n":""}],"CONTROLADORIA":[{"t":"(11) 3249-6172","n":"Enderson — Coordenador"},{"t":"(11) 3249-6165","n":"Joice Anne — Coordenadora"},{"t":"(11) 3249-6163","n":"Josefa Mart — Supervisora"},{"t":"(11) 3249-6158","n":""},{"t":"(11) 3249-6173","n":""},{"t":"(11) 3249-6161","n":""},{"t":"(11) 3249-6170","n":"Rodrigo Colombani — Gerente"},{"t":"(11) 3249-6149","n":""},{"t":"(11) 3249-6169","n":""},{"t":"(11) 3249-6167","n":""},{"t":"(11) 3249-6146","n":""}],"CORREGEDORIA TED":[{"t":"(11) 3349-7701","n":""},{"t":"(11) 3244-2179","n":""},{"t":"(11) 3349-7702","n":""}],"CULTURAL":[{"t":"(11) 3291-4879","n":"Everton Simon — Gerente"},{"t":"(11) 3249-3521","n":""},{"t":"(11) 3249-3524","n":""},{"t":"(11) 3249-3514","n":""},{"t":"(11) 3249-3525","n":""},{"t":"(11) 3249-3519","n":""},{"t":"(11) 3249-3515","n":""},{"t":"(11) 3249-3516","n":""},{"t":"(11) 3249-3517","n":""},{"t":"(11) 3249-3518","n":""},{"t":"(11) 3249-3523","n":""},{"t":"(11) 3249-3522","n":""}],"DASI":[{"t":"(11) 3349-7562","n":""},{"t":"(11) 3349-7564","n":""},{"t":"(11) 3349-7561","n":"Nathália Dutra — Coordenadora"}],"DGI (SGQ)":[{"t":"(11) 3249-3537","n":""},{"t":"(11) 3249-3541","n":""},{"t":"(11) 3249-3538","n":""},{"t":"(11) 3249-3536","n":"Maria Vitória — Consultora Franca"},{"t":"(11) 3249-3539","n":"Matheus"},{"t":"(11) 3249-3540","n":""},{"t":"(11) 3249-3535","n":"Thainá"}],"ENGENHARIA":[{"t":"(11) 3349-7540","n":""},{"t":"(11) 3349-7529","n":""},{"t":"(11) 3349-7528","n":""},{"t":"(11) 3349-7531","n":""},{"t":"(11) 3349-7537","n":""},{"t":"(11) 3349-7535","n":""},{"t":"(11) 3349-7536","n":""},{"t":"(11) 3349-7527","n":""},{"t":"(11) 3349-7534","n":""},{"t":"(11) 3349-7541","n":""},{"t":"(11) 3349-7538","n":""},{"t":"(11) 3349-7539","n":""},{"t":"(11) 3349-7530","n":""},{"t":"(11) 3349-7542","n":""}],"ESA":[{"t":"(11) 3346-6839","n":""},{"t":"(11) 3346-6801","n":"Adriano de Assis — Coordenador Geral"},{"t":"(11) 3346-6856","n":""},{"t":"(11) 3346-6807","n":""},{"t":"(11) 3346-6809","n":""},{"t":"(11) 3346-6823","n":"Arleide — Coordenadora Acadêmica"},{"t":"(11) 3346-6821","n":""},{"t":"(11) 3346-6820","n":""}],"EXAME":[{"t":"(11) 3249-3567","n":""},{"t":"(11) 3249-3566","n":""},{"t":"(11) 3249-3568","n":""},{"t":"(11) 3249-3565","n":""},{"t":"(11) 3249-3564","n":"Vagner Bezerra Santana — Gerente"}],"FINANCEIRO":[{"t":"11 3249-6131","n":"Contas a Receber"},{"t":"11 3249-6102","n":"Contas a Receber"},{"t":"11 3249-6136","n":"Contas a Pagar"},{"t":"11 3249-6126","n":"Contas a Receber"},{"t":"11 3249-6127","n":"Contas a Receber"},{"t":"11 3249-6130","n":"Contas a Receber"},{"t":"(11) 3249-6128","n":"Contas a Pagar"},{"t":"(11) 3249-6138","n":"Contas a Pagar"},{"t":"(11) 3249-6132","n":"Contas a Receber"},{"t":"(11) 3249-6125","n":"Contas a Receber"},{"t":"(11) 3249-6129","n":"Contas a Pagar"},{"t":"(11) 3249-6134","n":"Contas a Receber"},{"t":"(11) 3249-6131","n":"Adriana"},{"t":"(11) 3249-6139","n":"Raiane"}],"FORÇA TAREFA":[{"t":"(11) 3349-7672","n":""},{"t":"(11) 3349-7670","n":""},{"t":"(11) 3349-7671","n":""},{"t":"(11) 3349-7669","n":""}],"GABINETE DOS TEDS":[{"t":"(11) 3349-7569","n":""},{"t":"(11) 3349-7570","n":""},{"t":"(11) 3349-7567","n":"Marilda Leila Moreno — Gerente"},{"t":"(11) 3349-7521","n":"Sandra Mara — Sup TED XXIII"},{"t":"(11) 3349-7568","n":""},{"t":"(11) 3349-7688","n":"Simone Aparecida Silva — Gerente TED II"},{"t":"(11) 3244-2192","n":""},{"t":"(11) 3349-7650","n":"Cleonice Silva — Gerente TED VI"}],"HELPDESK":[{"t":"(11) 2571-8732","n":"Augusto Susco — Coord. Suporte"},{"t":"11 2571-8737","n":""},{"t":"11 2571-8738","n":""},{"t":"11 2571-8739","n":""},{"t":"11 2571-8740","n":""},{"t":"(11) 2571-8760","n":""}],"INSCRIÇÕES":[{"t":"11 3249-3605","n":"Lívia"},{"t":"11 3249-3606","n":""},{"t":"11 3249-3607","n":"Luis"},{"t":"11 3249-3608","n":"Rosana"},{"t":"11 3249-3609","n":"Márcia"},{"t":"11 3249-3610","n":""},{"t":"11 3249-3611","n":"Beti"}],"JURÍDICO":[{"t":"11 94119-1313","n":"Karina — Jurídico Secional"},{"t":"11 96996-1812","n":"Mariane Françoso — Jurídico Secional"}],"LOGÍSTICA":[{"t":"(11) 3249-6182","n":""},{"t":"(11) 3249-6178","n":""},{"t":"(11) 3249-6183","n":""},{"t":"(11) 3249-6179","n":""},{"t":"(11) 3249-6181","n":""},{"t":"(11) 3249-6180","n":""}],"MICROFILMAGEM":[{"t":"(11) 3249-3629","n":""},{"t":"(11) 3249-3625","n":""},{"t":"(11) 3249-3628","n":""},{"t":"(11) 3249-3626","n":""},{"t":"(11) 3249-3627","n":""}],"NÚCLEOS":[{"t":"(11) 3346-6852","n":""}],"OUVIDORIA":[{"t":"(11) 3249-3530","n":"Monica Sanatore — Gerente"},{"t":"(11) 3249-3529","n":""},{"t":"(11) 3249-3531","n":""},{"t":"(11) 3249-3533","n":""},{"t":"(11) 3249-3528","n":""},{"t":"(11) 3249-3532","n":""},{"t":"(11) 3249-3527","n":""}],"PABX-OAB/SP":[{"t":"11 3291-3777","n":"Central PABX"}],"PÓS":[{"t":"(11) 3346-6808","n":""}],"PRERROGATIVAS":[{"t":"(11) 3349-7504","n":"Israel"},{"t":"(11) 3349-7506","n":"Leonardo"},{"t":"(11) 3349-7508","n":"Marcelo"},{"t":"(11) 3349-7505","n":"Pedro"},{"t":"(11) 3349-7507","n":"Rafael"},{"t":"(11) 3349-7503","n":"Samira"},{"t":"(11) 3349-7510","n":"Roberta"},{"t":"(11) 3855-2036","n":""}],"PROTOCOLO":[{"t":"(11) 3249-3612","n":""},{"t":"(11) 3249-3613","n":""},{"t":"(11) 3249-3615","n":""},{"t":"(11) 3249-3614","n":""}],"R.H":[{"t":"11 3249-6110","n":"Eliana Federice"},{"t":"11 3249-6111","n":"Clodoaldo"},{"t":"11 3249-6112","n":"Eliana Lima"},{"t":"11 3249-6113","n":"Marlon — Seleção"},{"t":"11 3249-6101","n":"Adriana"},{"t":"11 3249-6117","n":"Gisele"},{"t":"(11) 3249-6119","n":"Administração"},{"t":"(11) 3249-6103","n":"Andreia"},{"t":"(11) 3249-3632","n":"Benefícios"},{"t":"(11) 3249-6114","n":"Seleção"},{"t":"(11) 3249-6105","n":"Administração"},{"t":"(11) 3249-6104","n":"Benefícios"},{"t":"(11) 3244-2060","n":""},{"t":"(11) 3249-3631","n":""}],"RECORTE DIGITAL":[{"t":"11 3185-6963","n":""}],"RESGATE":[{"t":"(11) 3291-8212","n":"Comissão de Resgate da Memória OAB"}],"RPA":[{"t":"11 99382-6467","n":"Patricia"}],"SETOR FISCAL":[{"t":"11 3249-6850","n":"Joice"},{"t":"11 3249-6150","n":"Igor"},{"t":"11 3249-6173","n":"Letícia"},{"t":"11 3249-6156","n":"Poline"}],"SINAD":[{"t":"(11) 3249-3542","n":""},{"t":"(11) 3249-3549","n":""},{"t":"(11) 3249-3556","n":""},{"t":"(11) 3249-3547","n":""},{"t":"(11) 3249-3557","n":""},{"t":"(11) 3249-3546","n":"Iona"},{"t":"(11) 3249-3553","n":"Patricia"},{"t":"(11) 3291-8328","n":"Elen Marçal — Líder SINAD"},{"t":"(11) 3249-3544","n":""}],"SOCIEDADES":[{"t":"11 3249-3583","n":"Alice"},{"t":"11 3249-3585","n":"Felipe"},{"t":"11 3249-3571","n":"José Franklin Ferreira — Coord."},{"t":"11 3249-3572","n":""},{"t":"11 3249-3569","n":""},{"t":"11 3249-3574","n":""}],"SUBSEÇÕES":[{"t":"11 3349-7540","n":"Raphael"},{"t":"11 3111-3280","n":"Kelly"},{"t":"11 3349-7533","n":"Veronica"},{"t":"11 3111-3281","n":"Ricardo"},{"t":"11 3111-3283","n":"Patricia"},{"t":"11 3111-3284","n":"Milena"},{"t":"11 3111-3285","n":"Julia"},{"t":"11 3111-3286","n":"Ana Paula"},{"t":"11 3111-3282","n":"Alana"}],"T.I":[{"t":"11 2571-8740","n":"Vinicius"},{"t":"11 2571-8737","n":"Adeilson"},{"t":"11 2571-8760","n":""},{"t":"(11) 2571-8732","n":"Augusto"},{"t":"11 2571-8744","n":"Roberto"}]};
 
-const ICONS = {"ADMINISTRAÇÃO":"🏛","ADVOCACIA DATIVA":"⚖","ALMOXARIFADO":"📦","CADASTRO":"📋","CÂMARAS RECURSAIS":"⚖","CENTRAL":"☎","CONTROLADORIA":"📈","CORREGEDORIA TED":"⚖","CULTURAL":"🎭","DASI":"📊","DGI (SGQ)":"📐","ENGENHARIA":"🔧","ESA":"🎓","EXAME":"📝","FINANCEIRO":"💰","FORÇA TAREFA":"⚡","GABINETE DOS TEDS":"⚖","HELPDESK":"🛠","INSCRIÇÕES":"✍","JURÍDICO":"⚖","LOGÍSTICA":"🚚","MICROFILMAGEM":"🎞","NÚCLEOS":"🔗","OUVIDORIA":"📢","PABX-OAB/SP":"📞","PÓS":"🎓","PRERROGATIVAS":"🛡","PROTOCOLO":"📬","R.H":"👥","RECORTE DIGITAL":"✂","RESGATE":"🏛","RPA":"🤖","SETOR FISCAL":"📑","SINAD":"💻","SOCIEDADES":"🏢","SUBSEÇÕES":"🗺","T.I":"🖥"};
+const ICONS={"ADMINISTRAÇÃO":"🏛","ADVOCACIA DATIVA":"⚖️","ALMOXARIFADO":"📦","CADASTRO":"📋","CÂMARAS RECURSAIS":"⚖️","CENTRAL":"☎️","CONTROLADORIA":"📈","CORREGEDORIA TED":"⚖️","CULTURAL":"🎭","DASI":"📊","DGI (SGQ)":"📐","ENGENHARIA":"🔧","ESA":"🎓","EXAME":"📝","FINANCEIRO":"💰","FORÇA TAREFA":"⚡","GABINETE DOS TEDS":"⚖️","HELPDESK":"🛠️","INSCRIÇÕES":"✍️","JURÍDICO":"⚖️","LOGÍSTICA":"🚚","MICROFILMAGEM":"🎞️","NÚCLEOS":"🔗","OUVIDORIA":"📢","PABX-OAB/SP":"📞","PÓS":"🎓","PRERROGATIVAS":"🛡️","PROTOCOLO":"📬","R.H":"👥","RECORTE DIGITAL":"✂️","RESGATE":"🏛️","RPA":"🤖","SETOR FISCAL":"📑","SINAD":"💻","SOCIEDADES":"🏢","SUBSEÇÕES":"🗺️","T.I":"🖥️"};
 
-let activeChip = 'todos';
-let query = '';
+let wppS = JSON.parse(localStorage.getItem('oab_wpp')||'{}');
+function saveW(){localStorage.setItem('oab_wpp',JSON.stringify(wppS))}
+function norm(t){const d=t.replace(/\D/g,'');return d.startsWith('55')?d:'55'+d}
+function getW(t){return wppS[norm(t)]}
+function setW(t,v){wppS[norm(t)]=v;saveW()}
 
-const letters = ['A','B','C','D','E','F','G','H','I','J','L','M','N','O','P','Q','R','S','T','U','V'];
-const chipsData = [
-  {id:'todos', label:'Todos', count: Object.keys(DATA).length},
-  ...letters
-    .map(l=>({id:l, label:l, count: Object.keys(DATA).filter(d=>d.startsWith(l)).length}))
-    .filter(c=>c.count>0)
-];
+let chip='todos',q='';
+const letters=[...new Set(Object.keys(DATA).map(d=>d[0]))].sort();
+const chips=[{id:'todos',label:'Todos',n:Object.keys(DATA).length},...letters.map(l=>({id:l,label:l,n:Object.keys(DATA).filter(d=>d.startsWith(l)).length})).filter(c=>c.n>0)];
 
 function buildChips(){
-  const bar = document.getElementById('chips-bar');
-  bar.innerHTML = chipsData.map(c=>`
-    <button class="chip ${c.id===activeChip?'active':''}" onclick="setChip('${c.id}')">
-      ${c.label}<span class="chip-count">${c.count}</span>
+  document.getElementById('chips-bar').innerHTML=chips.map(c=>`
+    <button class="chip ${c.id===chip?'on':''}" onclick="setChip('${c.id}')">
+      ${c.label}<span class="chip-n">${c.n}</span>
     </button>`).join('');
 }
+function setChip(id){chip=id;buildChips();render()}
 
-function setChip(id){
-  activeChip = id;
-  buildChips();
-  applyFilters();
+function onSearch(el){
+  q=el.value.toLowerCase().trim();
+  document.getElementById('cx').classList.toggle('on',el.value.length>0);
+  render();
+}
+function clearS(){
+  const el=document.getElementById('search');
+  el.value='';q='';
+  document.getElementById('cx').classList.remove('on');
+  el.focus();render();
 }
 
-function applyFilters(){
-  query = document.getElementById('search').value.toLowerCase().trim();
-  renderGrid();
-}
+function render(){
+  const grid=document.getElementById('grid');
+  const sorted=Object.keys(DATA).sort((a,b)=>a.localeCompare(b,'pt'));
+  let vD=0,vR=0,vW=0,html='',curL='';
 
-function tel2href(t){return 'tel:+55'+t.replace(/\D/g,'')}
+  sorted.forEach(dept=>{
+    if(chip!=='todos'&&!dept.startsWith(chip))return;
+    const contacts=q?DATA[dept].filter(c=>dept.toLowerCase().includes(q)||c.t.includes(q)||(c.n&&c.n.toLowerCase().includes(q))):DATA[dept];
+    if(!contacts.length)return;
 
-function renderGrid(){
-  const grid = document.getElementById('grid');
-  const q = query;
-  let visibleD=0, visibleR=0;
+    const L=dept[0];
+    if(L!==curL&&chip==='todos'){
+      curL=L;
+      html+=`<div class="letter-div"><span class="letter-char">${L}</span><div class="letter-rule"></div></div>`;
+    }
 
-  const sorted = Object.keys(DATA).sort((a,b)=>a.localeCompare(b,'pt'));
-  const html = sorted.map(dept=>{
-    if(activeChip!=='todos' && !dept.startsWith(activeChip)) return '';
+    vD++;vR+=contacts.length;
+    const wppC=contacts.filter(c=>getW(c.t)==='yes').length;
+    vW+=wppC;
 
-    const contacts = q
-      ? DATA[dept].filter(c=>dept.toLowerCase().includes(q)||c.t.includes(q)||(c.n&&c.n.toLowerCase().includes(q)))
-      : DATA[dept];
-    if(!contacts.length) return '';
-
-    visibleD++; visibleR+=contacts.length;
-
-    const rows = contacts.map(c=>`
-      <div class="contact-row">
-        <div class="phone-wrap">
-          <div class="phone-icon-wrap"><span class="phone-icon">📞</span></div>
-          <a class="phone-num" href="${tel2href(c.t)}">${c.t}</a>
-        </div>
-        <span class="contact-name ${c.n?'has-name':''}">${c.n||'—'}</span>
-        <button class="copy-btn" onclick="cp(this,'${c.t}')">
-          <span>⎘</span> Copiar
-        </button>
-      </div>`).join('');
-
-    const icon = ICONS[dept]||'📁';
-    return `
-      <div class="card" id="card-${dept.replace(/\W/g,'_')}">
-        <div class="card-head" onclick="toggle(this.parentElement)">
-          <div class="dept-badge">${icon}</div>
-          <span class="dept-name">${dept}</span>
-          <div class="dept-meta">
-            <span class="badge-count">${contacts.length}</span>
-            <span class="chevron">▾</span>
+    const rows=contacts.map(c=>{
+      const s=getW(c.t),yes=s==='yes',no=s==='no';
+      const k=norm(c.t);
+      return `<div class="row ${yes?'wpp-yes':''}" id="row-${k}">
+        <div class="ph-col">
+          <div class="ph-top">
+            <div class="ph-icon">${yes?'📱':'📞'}</div>
+            <a class="ph-num" href="tel:+${norm(c.t)}">${c.t}</a>
           </div>
+          ${yes?`<div class="wpp-label"><div class="wpp-dot"></div>WhatsApp</div>`:''}
         </div>
-        <div class="card-body">${rows}</div>
+        <span class="c-name ${c.n?'named':''}">${c.n||'—'}</span>
+        <div class="row-btns">
+          <button class="copy-btn" onclick="cp(this,'${c.t}')">⎘ Copiar</button>
+          <button class="wpp-btn ${yes?'yes':no?'no':''}"
+            onclick="markW(event,'${c.t}')"
+            title="${yes?'✅ Tem WhatsApp (clique para alterar)':no?'❌ Sem WhatsApp (clique para alterar)':'💬 Verificar WhatsApp'}">
+            ${yes?'✅':no?'❌':'💬'}
+          </button>
+        </div>
       </div>`;
-  }).join('');
+    }).join('');
 
-  grid.innerHTML = html || `<div class="empty"><span class="empty-icon">🔍</span>Nenhum resultado para "<strong>${query}</strong>"</div>`;
-  document.getElementById('stat-depts').textContent = visibleD;
-  document.getElementById('stat-ramais').textContent = visibleR;
+    html+=`<div class="card" id="card-${dept.replace(/\W/g,'_')}">
+      <div class="card-head" onclick="tog(this.parentElement)">
+        <div class="dept-icon">${ICONS[dept]||'📁'}</div>
+        <span class="dept-name">${dept}</span>
+        <div class="dept-meta">
+          <span class="m-count">${contacts.length}</span>
+          <span class="m-wpp ${wppC>0?'on':''}">✅ ${wppC}</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="card-body">${rows}</div>
+    </div>`;
+  });
 
-  if(q){showFab(visibleD+' depto'+( visibleD!==1?'s':'')+' · '+visibleR+' ramai'+( visibleR!==1?'s':''))}
-  else{hideFab()}
+  grid.innerHTML=html||`<div class="empty">
+    <span class="empty-icon">🔍</span>
+    <div class="empty-title">Nenhum resultado encontrado</div>
+    <div class="empty-sub">Tente outro departamento, ramal ou nome</div>
+  </div>`;
+
+  document.getElementById('sd').textContent=vD;
+  document.getElementById('sr').textContent=vR;
+  const sw=document.getElementById('sw');
+  if(vW>0){document.getElementById('swn').textContent=vW;sw.style.display='';}
+  else{sw.style.display='none'}
+
+  if(q){fab(`${vD} dept · ${vR} ramai${vR!==1?'s':''}`)}else{fab(null)}
 }
 
-function toggle(card){card.classList.toggle('collapsed')}
+function markW(e,tel){
+  e.stopPropagation();
+  const s=getW(tel);
+  if(s==='yes'){if(confirm(`Remover marcação de WhatsApp para ${tel}?`)){setW(tel,undefined);render();} return;}
+  if(s==='no'){if(confirm(`Marcar ${tel} como TEM WhatsApp?`)){setW(tel,'yes');render();} return;}
+  const ans=confirm(`📱 ${tel} tem WhatsApp?\n\nOK = Sim  |  Cancelar = Não`);
+  setW(tel,ans?'yes':'no');
+  render();
+}
 
+function checkAll(){
+  const all=[];
+  Object.keys(DATA).forEach(d=>DATA[d].forEach(c=>{if(!getW(c.t))all.push(c)}));
+  if(!all.length){alert('✅ Todos os ramais já foram verificados!');return;}
+  let i=0;
+  function next(){
+    if(i>=all.length){render();alert(`Verificação concluída — ${all.length} ramais processados.`);return;}
+    const c=all[i];
+    const ans=confirm(`[${i+1}/${all.length}] ${c.t}${c.n?' — '+c.n:''}\n\nTem WhatsApp?\n\nOK = Sim  |  Cancelar = Não`);
+    setW(c.t,ans?'yes':'no');
+    i++;next();
+  }
+  next();
+}
+
+function tog(card){card.classList.toggle('col')}
 function expandAll(){
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('collapsed'));
-  document.getElementById('btn-expand').classList.add('active');
-  document.getElementById('btn-collapse').classList.remove('active');
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('col'));
+  document.getElementById('btn-exp').classList.add('on');
+  document.getElementById('btn-col').classList.remove('on');
 }
 function collapseAll(){
-  document.querySelectorAll('.card').forEach(c=>c.classList.add('collapsed'));
-  document.getElementById('btn-collapse').classList.add('active');
-  document.getElementById('btn-expand').classList.remove('active');
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('col'));
+  document.getElementById('btn-col').classList.add('on');
+  document.getElementById('btn-exp').classList.remove('on');
 }
 
 function cp(btn,tel){
   navigator.clipboard.writeText(tel).then(()=>{
-    const orig = btn.innerHTML;
-    btn.innerHTML='<span>✓</span> Copiado';
-    btn.classList.add('ok');
-    setTimeout(()=>{btn.innerHTML=orig;btn.classList.remove('ok')},1800);
+    const o=btn.innerHTML;btn.innerHTML='✓ Copiado';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('ok')},1800);
   });
 }
 
 let fabT;
-function showFab(msg){
-  const f=document.getElementById('fab-count');
-  f.textContent=msg;f.classList.add('show');
-  clearTimeout(fabT);fabT=setTimeout(hideFab,3000);
+function fab(msg){
+  const f=document.getElementById('fab');
+  if(msg){f.textContent=msg;f.classList.add('on');clearTimeout(fabT);fabT=setTimeout(()=>f.classList.remove('on'),3000);}
+  else{f.classList.remove('on')}
 }
-function hideFab(){document.getElementById('fab-count').classList.remove('show')}
 
-buildChips();
-renderGrid();
+const d=new Date();
+document.getElementById('header-date').textContent=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+
+buildChips();render();
 </script>
 </body>
 </html>
