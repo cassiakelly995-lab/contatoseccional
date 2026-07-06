@@ -124,9 +124,35 @@ body{
 }
 #header-date{font-size:11px;color:rgba(255,255,255,.25)}
 
+/* ── TABS ── */
+.tabs-bar{
+  position:sticky;top:64px;z-index:250;
+  background:var(--navy-800);
+  border-bottom:1px solid var(--navy-700);
+  padding:0 40px;
+  display:flex;gap:2px
+}
+.tab-btn{
+  padding:12px 22px;
+  background:transparent;border:none;
+  color:rgba(255,255,255,.5);
+  font-family:inherit;font-size:13px;font-weight:600;
+  letter-spacing:.2px;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all var(--t);
+  display:flex;align-items:center;gap:7px
+}
+.tab-btn:hover{color:rgba(255,255,255,.8)}
+.tab-btn.on{color:#fff;border-bottom-color:var(--navy-300)}
+.tab-count{
+  font-size:10.5px;font-weight:600;
+  background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);
+  border-radius:20px;padding:1px 7px
+}
+
 /* ── TOOLBAR ── */
 .toolbar{
-  position:sticky;top:64px;z-index:200;
+  position:sticky;top:105px;z-index:200;
   background:var(--bg);
   border-bottom:1px solid var(--border);
   padding:12px 40px;
@@ -418,6 +444,28 @@ body{
 .empty-title{font-size:15px;font-weight:500;color:var(--text2);margin-bottom:6px}
 .empty-sub{font-size:13px;color:var(--subtle)}
 
+/* ── EMAIL ROW ── */
+.erow{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-bottom:1px solid var(--border)
+}
+.erow:last-child{border-bottom:none}
+.erow:hover{background:var(--surface2)}
+.email-icon{
+  width:26px;height:26px;border-radius:6px;
+  background:var(--silver-100);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0
+}
+.email-addr{
+  flex:1;font-size:12.5px;color:var(--navy-600);
+  text-decoration:none;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;min-width:0;font-weight:500
+}
+@media(prefers-color-scheme:dark){.email-addr{color:var(--navy-300)}}
+.email-addr:hover{text-decoration:underline}
+.email-card-head .dept-name{flex:1}
+
 /* ── FAB ── */
 #fab{
   position:fixed;bottom:24px;right:24px;
@@ -433,8 +481,9 @@ body{
 
 /* ── RESPONSIVE ── */
 @media(max-width:768px){
-  .header,.toolbar,.chips-bar,.legend,.wpp-bar,.main{padding-left:18px;padding-right:18px}
-  .toolbar{top:64px}
+  .header,.tabs-bar,.toolbar,.chips-bar,.legend,.wpp-bar,.main{padding-left:18px;padding-right:18px}
+  .tabs-bar{top:64px}
+  .toolbar{top:97px}
   .grid{grid-template-columns:1fr}
   .toolbar-stats{display:none}
   #header-date{display:none}
@@ -457,6 +506,14 @@ body{
     <span id="header-date"></span>
   </div>
 </header>
+
+<div class="tabs-bar">
+  <button class="tab-btn on" id="tabbtn-ramais" onclick="setTab('ramais')">☎️ Ramais <span class="tab-count" id="tcr">37</span></button>
+  <button class="tab-btn" id="tabbtn-emails" onclick="setTab('emails')">📧 E-mails <span class="tab-count" id="tce">45</span></button>
+</div>
+
+<!-- ══════════ ABA RAMAIS (existente, inalterada) ══════════ -->
+<div id="view-ramais">
 
 <div class="toolbar">
   <div class="search-wrap">
@@ -494,12 +551,87 @@ body{
   <div class="grid" id="grid"></div>
 </div>
 
+</div>
+<!-- ══════════ FIM ABA RAMAIS ══════════ -->
+
+<!-- ══════════ ABA E-MAILS (nova) ══════════ -->
+<div id="view-emails" style="display:none">
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <span class="si">🔍</span>
+    <input id="esearch" type="text" placeholder="Buscar departamento ou e-mail…" autocomplete="off" oninput="onESearch(this)">
+    <button class="clear-x" id="ecx" onclick="clearES()">✕</button>
+  </div>
+  <div class="toolbar-stats">
+    <div class="stat-badge"><strong id="esd">45</strong> departamentos</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="grid" id="egrid"></div>
+</div>
+
+</div>
+<!-- ══════════ FIM ABA E-MAILS ══════════ -->
+
 <div id="fab"></div>
 
 <script>
 const DATA = {"ADMINISTRAÇÃO":[{"t":"11-3249-6133","n":""},{"t":"(11) 3249-6100","n":""}],"ADVOCACIA DATIVA":[{"t":"(11) 3349-7607","n":"Simone"},{"t":"(11) 3349-7613","n":""},{"t":"(11) 3349-7612","n":""}],"ALMOXARIFADO":[{"t":"(11) 3349-7558","n":""},{"t":"(11) 3349-7597","n":""},{"t":"(11) 3349-7599","n":""}],"CADASTRO":[{"t":"11 3249-3591","n":"Rodrigo"},{"t":"11 3249-3593","n":"Verônica"},{"t":"11 3249-3594","n":"Ana Paula"},{"t":"11 3249-3595","n":"Elaine"},{"t":"11 3249-3596","n":""},{"t":"11 3249-3597","n":"Alef"},{"t":"11 3249-3598","n":"Adriana Damião"},{"t":"11 3249-3599","n":"Nicolas"},{"t":"11 3249-3601","n":"Elizeti"},{"t":"11 3249-3602","n":"Kaique — INSS"},{"t":"11 3249-3603","n":"Adriana Rodrigues"}],"CÂMARAS RECURSAIS":[{"t":"(11) 3349-7582","n":"Ana Paula Moreira — Supervisora"},{"t":"(11) 3349-7588","n":"Vivian da Silva Garbim — Gerente"},{"t":"(11) 3349-7592","n":"Mayara Firmino — Assistente de liderança"}],"CENTRAL":[{"t":"(11) 3249-3505","n":""},{"t":"(11) 3249-3504","n":""},{"t":"(11) 3249-3503","n":""}],"CONTROLADORIA":[{"t":"(11) 3249-6172","n":"Enderson — Coordenador"},{"t":"(11) 3249-6165","n":"Joice Anne — Coordenadora"},{"t":"(11) 3249-6163","n":"Josefa Mart — Supervisora"},{"t":"(11) 3249-6158","n":""},{"t":"(11) 3249-6173","n":""},{"t":"(11) 3249-6161","n":""},{"t":"(11) 3249-6170","n":"Rodrigo Colombani — Gerente"},{"t":"(11) 3249-6149","n":""},{"t":"(11) 3249-6169","n":""},{"t":"(11) 3249-6167","n":""},{"t":"(11) 3249-6146","n":""}],"CORREGEDORIA TED":[{"t":"(11) 3349-7701","n":""},{"t":"(11) 3244-2179","n":""},{"t":"(11) 3349-7702","n":""}],"CULTURAL":[{"t":"(11) 3291-4879","n":"Everton Simon — Gerente"},{"t":"(11) 3249-3521","n":""},{"t":"(11) 3249-3524","n":""},{"t":"(11) 3249-3514","n":""},{"t":"(11) 3249-3525","n":""},{"t":"(11) 3249-3519","n":""},{"t":"(11) 3249-3515","n":""},{"t":"(11) 3249-3516","n":""},{"t":"(11) 3249-3517","n":""},{"t":"(11) 3249-3518","n":""},{"t":"(11) 3249-3523","n":""},{"t":"(11) 3249-3522","n":""}],"DASI":[{"t":"(11) 3349-7562","n":""},{"t":"(11) 3349-7564","n":""},{"t":"(11) 3349-7561","n":"Nathália Dutra — Coordenadora"}],"DGI (SGQ)":[{"t":"(11) 3249-3537","n":""},{"t":"(11) 3249-3541","n":""},{"t":"(11) 3249-3538","n":""},{"t":"(11) 3249-3536","n":"Maria Vitória — Consultora Franca"},{"t":"(11) 3249-3539","n":"Matheus"},{"t":"(11) 3249-3540","n":""},{"t":"(11) 3249-3535","n":"Thainá"}],"ENGENHARIA":[{"t":"(11) 3349-7540","n":""},{"t":"(11) 3349-7529","n":""},{"t":"(11) 3349-7528","n":""},{"t":"(11) 3349-7531","n":""},{"t":"(11) 3349-7537","n":""},{"t":"(11) 3349-7535","n":""},{"t":"(11) 3349-7536","n":""},{"t":"(11) 3349-7527","n":""},{"t":"(11) 3349-7534","n":""},{"t":"(11) 3349-7541","n":""},{"t":"(11) 3349-7538","n":""},{"t":"(11) 3349-7539","n":""},{"t":"(11) 3349-7530","n":""},{"t":"(11) 3349-7542","n":""}],"ESA":[{"t":"(11) 3346-6839","n":""},{"t":"(11) 3346-6801","n":"Adriano de Assis — Coordenador Geral"},{"t":"(11) 3346-6856","n":""},{"t":"(11) 3346-6807","n":""},{"t":"(11) 3346-6809","n":""},{"t":"(11) 3346-6823","n":"Arleide — Coordenadora Acadêmica"},{"t":"(11) 3346-6821","n":""},{"t":"(11) 3346-6820","n":""}],"EXAME":[{"t":"(11) 3249-3567","n":""},{"t":"(11) 3249-3566","n":""},{"t":"(11) 3249-3568","n":""},{"t":"(11) 3249-3565","n":""},{"t":"(11) 3249-3564","n":"Vagner Bezerra Santana — Gerente"}],"FINANCEIRO":[{"t":"11 3249-6131","n":"Contas a Receber"},{"t":"11 3249-6102","n":"Contas a Receber"},{"t":"11 3249-6136","n":"Contas a Pagar"},{"t":"11 3249-6126","n":"Contas a Receber"},{"t":"11 3249-6127","n":"Contas a Receber"},{"t":"11 3249-6130","n":"Contas a Receber"},{"t":"(11) 3249-6128","n":"Contas a Pagar"},{"t":"(11) 3249-6138","n":"Contas a Pagar"},{"t":"(11) 3249-6132","n":"Contas a Receber"},{"t":"(11) 3249-6125","n":"Contas a Receber"},{"t":"(11) 3249-6129","n":"Contas a Pagar"},{"t":"(11) 3249-6134","n":"Contas a Receber"},{"t":"(11) 3249-6131","n":"Adriana"},{"t":"(11) 3249-6139","n":"Raiane"}],"FORÇA TAREFA":[{"t":"(11) 3349-7672","n":""},{"t":"(11) 3349-7670","n":""},{"t":"(11) 3349-7671","n":""},{"t":"(11) 3349-7669","n":""}],"GABINETE DOS TEDS":[{"t":"(11) 3349-7569","n":""},{"t":"(11) 3349-7570","n":""},{"t":"(11) 3349-7567","n":"Marilda Leila Moreno — Gerente"},{"t":"(11) 3349-7521","n":"Sandra Mara — Sup TED XXIII"},{"t":"(11) 3349-7568","n":""},{"t":"(11) 3349-7688","n":"Simone Aparecida Silva — Gerente TED II"},{"t":"(11) 3244-2192","n":""},{"t":"(11) 3349-7650","n":"Cleonice Silva — Gerente TED VI"}],"HELPDESK":[{"t":"(11) 2571-8732","n":"Augusto Susco — Coord. Suporte"},{"t":"11 2571-8737","n":""},{"t":"11 2571-8738","n":""},{"t":"11 2571-8739","n":""},{"t":"11 2571-8740","n":""},{"t":"(11) 2571-8760","n":""}],"INSCRIÇÕES":[{"t":"11 3249-3605","n":"Lívia"},{"t":"11 3249-3606","n":""},{"t":"11 3249-3607","n":"Luis"},{"t":"11 3249-3608","n":"Rosana"},{"t":"11 3249-3609","n":"Márcia"},{"t":"11 3249-3610","n":""},{"t":"11 3249-3611","n":"Beti"}],"JURÍDICO":[{"t":"11 94119-1313","n":"Karina — Jurídico Secional"},{"t":"11 96996-1812","n":"Mariane Françoso — Jurídico Secional"}],"LOGÍSTICA":[{"t":"(11) 3249-6182","n":""},{"t":"(11) 3249-6178","n":""},{"t":"(11) 3249-6183","n":""},{"t":"(11) 3249-6179","n":""},{"t":"(11) 3249-6181","n":""},{"t":"(11) 3249-6180","n":""}],"MICROFILMAGEM":[{"t":"(11) 3249-3629","n":""},{"t":"(11) 3249-3625","n":""},{"t":"(11) 3249-3628","n":""},{"t":"(11) 3249-3626","n":""},{"t":"(11) 3249-3627","n":""}],"NÚCLEOS":[{"t":"(11) 3346-6852","n":""}],"OUVIDORIA":[{"t":"(11) 3249-3530","n":"Monica Sanatore — Gerente"},{"t":"(11) 3249-3529","n":""},{"t":"(11) 3249-3531","n":""},{"t":"(11) 3249-3533","n":""},{"t":"(11) 3249-3528","n":""},{"t":"(11) 3249-3532","n":""},{"t":"(11) 3249-3527","n":""}],"PABX-OAB/SP":[{"t":"11 3291-3777","n":"Central PABX"}],"PÓS":[{"t":"(11) 3346-6808","n":""}],"PRERROGATIVAS":[{"t":"(11) 3349-7504","n":"Israel"},{"t":"(11) 3349-7506","n":"Leonardo"},{"t":"(11) 3349-7508","n":"Marcelo"},{"t":"(11) 3349-7505","n":"Pedro"},{"t":"(11) 3349-7507","n":"Rafael"},{"t":"(11) 3349-7503","n":"Samira"},{"t":"(11) 3349-7510","n":"Roberta"},{"t":"(11) 3855-2036","n":""}],"PROTOCOLO":[{"t":"(11) 3249-3612","n":""},{"t":"(11) 3249-3613","n":""},{"t":"(11) 3249-3615","n":""},{"t":"(11) 3249-3614","n":""}],"R.H":[{"t":"11 3249-6110","n":"Eliana Federice"},{"t":"11 3249-6111","n":"Clodoaldo"},{"t":"11 3249-6112","n":"Eliana Lima"},{"t":"11 3249-6113","n":"Marlon — Seleção"},{"t":"11 3249-6101","n":"Adriana"},{"t":"11 3249-6117","n":"Gisele"},{"t":"(11) 3249-6119","n":"Administração"},{"t":"(11) 3249-6103","n":"Andreia"},{"t":"(11) 3249-3632","n":"Benefícios"},{"t":"(11) 3249-6114","n":"Seleção"},{"t":"(11) 3249-6105","n":"Administração"},{"t":"(11) 3249-6104","n":"Benefícios"},{"t":"(11) 3244-2060","n":""},{"t":"(11) 3249-3631","n":""}],"RECORTE DIGITAL":[{"t":"11 3185-6963","n":""}],"RESGATE":[{"t":"(11) 3291-8212","n":"Comissão de Resgate da Memória OAB"}],"RPA":[{"t":"11 99382-6467","n":"Patricia"}],"SETOR FISCAL":[{"t":"11 3249-6850","n":"Joice"},{"t":"11 3249-6150","n":"Igor"},{"t":"11 3249-6173","n":"Letícia"},{"t":"11 3249-6156","n":"Poline"}],"SINAD":[{"t":"(11) 3249-3542","n":""},{"t":"(11) 3249-3549","n":""},{"t":"(11) 3249-3556","n":""},{"t":"(11) 3249-3547","n":""},{"t":"(11) 3249-3557","n":""},{"t":"(11) 3249-3546","n":"Iona"},{"t":"(11) 3249-3553","n":"Patricia"},{"t":"(11) 3291-8328","n":"Elen Marçal — Líder SINAD"},{"t":"(11) 3249-3544","n":""}],"SOCIEDADES":[{"t":"11 3249-3583","n":"Alice"},{"t":"11 3249-3585","n":"Felipe"},{"t":"11 3249-3571","n":"José Franklin Ferreira — Coord."},{"t":"11 3249-3572","n":""},{"t":"11 3249-3569","n":""},{"t":"11 3249-3574","n":""}],"SUBSEÇÕES":[{"t":"11 3349-7540","n":"Raphael"},{"t":"11 3111-3280","n":"Kelly"},{"t":"11 3349-7533","n":"Veronica"},{"t":"11 3111-3281","n":"Ricardo"},{"t":"11 3111-3283","n":"Patricia"},{"t":"11 3111-3284","n":"Milena"},{"t":"11 3111-3285","n":"Julia"},{"t":"11 3111-3286","n":"Ana Paula"},{"t":"11 3111-3282","n":"Alana"}],"T.I":[{"t":"11 2571-8740","n":"Vinicius"},{"t":"11 2571-8737","n":"Adeilson"},{"t":"11 2571-8760","n":""},{"t":"(11) 2571-8732","n":"Augusto"},{"t":"11 2571-8744","n":"Roberto"}]};
 
 const ICONS={"ADMINISTRAÇÃO":"🏛","ADVOCACIA DATIVA":"⚖️","ALMOXARIFADO":"📦","CADASTRO":"📋","CÂMARAS RECURSAIS":"⚖️","CENTRAL":"☎️","CONTROLADORIA":"📈","CORREGEDORIA TED":"⚖️","CULTURAL":"🎭","DASI":"📊","DGI (SGQ)":"📐","ENGENHARIA":"🔧","ESA":"🎓","EXAME":"📝","FINANCEIRO":"💰","FORÇA TAREFA":"⚡","GABINETE DOS TEDS":"⚖️","HELPDESK":"🛠️","INSCRIÇÕES":"✍️","JURÍDICO":"⚖️","LOGÍSTICA":"🚚","MICROFILMAGEM":"🎞️","NÚCLEOS":"🔗","OUVIDORIA":"📢","PABX-OAB/SP":"📞","PÓS":"🎓","PRERROGATIVAS":"🛡️","PROTOCOLO":"📬","R.H":"👥","RECORTE DIGITAL":"✂️","RESGATE":"🏛️","RPA":"🤖","SETOR FISCAL":"📑","SINAD":"💻","SOCIEDADES":"🏢","SUBSEÇÕES":"🗺️","T.I":"🖥️"};
+
+/* ── DADOS DE E-MAIL (nova aba) ── */
+const EMAIL_DATA=[
+["Gabinete da Presidência","presidencia@oabsp.org.br"],
+["Secretaria da Presidência","secretaria.presidencia@oabsp.org.br"],
+["Comunicações","assessoria.imprensa@oabsp.org.br"],
+["Sociedades de Advogados","sociedades.advogados@oabsp.org.br"],
+["Comissão de Direitos e Prerrogativas","prerrogativas@oabsp.org.br"],
+["Comissão de Direitos Humanos","direitos.humanos@oabsp.org.br"],
+["Gabinete do Presidente do TED","etica.ted.gp@oabsp.org.br"],
+["1ª Turma de Ética Profissional do TED","etica.disciplina1@oabsp.org.br"],
+["2ª Turma Disciplinar","etica.disciplina2@oabsp.org.br"],
+["3ª Turma Disciplinar","etica.disciplina3@oabsp.org.br"],
+["4ª Turma Disciplinar","etica.disciplina4@oabsp.org.br"],
+["5ª Turma Disciplinar","etica.disciplina5@oabsp.org.br"],
+["6ª Turma Disciplinar","etica.disciplina6@oabsp.org.br"],
+["20ª Turma Disciplinar","etica.disciplina20@oabsp.org.br"],
+["23ª Turma Disciplinar","etica.disciplina23@oabsp.org.br"],
+["Gabinete da Vice-Presidência","vice.presidencia@oabsp.org.br"],
+["ESA","esa@esa.oabsp.org.br"],
+["Biblioteca","biblioteca@oabsp.org.br"],
+["Estágio e Exame de Ordem","exame.ordem@oabsp.org.br"],
+["Secretaria das Comissões","secretaria.comissoes@oabsp.org.br"],
+["Secretaria Cultural","cultura.eventos@oabsp.org.br"],
+["Gabinete da Secretaria Geral","secretaria.geral@oabsp.org.br"],
+["Assistência Judiciária","assistencia.judiciaria@oabsp.org.br"],
+["Recursos Humanos","rh@oabsp.org.br"],
+["Subseções","subseccoes@oabsp.org.br"],
+["Engenharia e Infraestrutura (Subseções)","infraestrutura@oabsp.org.br"],
+["Suprimentos","suprimentos@oabsp.org.br"],
+["Logística","logistica@oabsp.org.br"],
+["Administração de Sistemas Integrados (DASI)","gestao.totvs@oabsp.org.br"],
+["Gabinete da Secretaria Geral Adjunta","secretaria.adjunta@oabsp.org.br"],
+["Secretaria do Conselho","secretaria.conselho@oabsp.org.br"],
+["Eventos Institucionais e Cerimonial","eventos.cerimonial@oabsp.org.br"],
+["Engenharia e Infraestrutura (Seccional)","engenharia@oabsp.org.br"],
+["Cadastro","cadastro@oabsp.org.br"],
+["Protocolo","protocolo@oabsp.org.br"],
+["Inscrições","inscricoes@oabsp.org.br"],
+["Microfilmagem","microfilmagem@oabsp.org.br"],
+["Jurídico","juridico@oabsp.org.br"],
+["Gestão Integrada","sgq@oabsp.org.br"],
+["Ouvidoria","ouvidoria@oabsp.org.br"],
+["SINAD","atendimento@oabsp.org.br"],
+["Câmaras Recursais","camaras.recursais@oabsp.org.br"],
+["Gabinete da Tesouraria","tesouraria@oabsp.org.br"],
+["Controladoria Financeira","setor.fiscal@oabsp.org.br"],
+["Controladoria Contábil","sfernandes@oabsp.org.br"],
+["Financeiro","financeiro@oabsp.org.br"],
+["Tecnologia da Informação e Transformação Digital","informatica@oabsp.org.br"]
+];
 
 let wppS = JSON.parse(localStorage.getItem('oab_wpp')||'{}');
 function saveW(){localStorage.setItem('oab_wpp',JSON.stringify(wppS))}
@@ -630,12 +762,12 @@ function checkAll(){
 
 function tog(card){card.classList.toggle('col')}
 function expandAll(){
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('col'));
+  document.querySelectorAll('#grid .card').forEach(c=>c.classList.remove('col'));
   document.getElementById('btn-exp').classList.add('on');
   document.getElementById('btn-col').classList.remove('on');
 }
 function collapseAll(){
-  document.querySelectorAll('.card').forEach(c=>c.classList.add('col'));
+  document.querySelectorAll('#grid .card').forEach(c=>c.classList.add('col'));
   document.getElementById('btn-col').classList.add('on');
   document.getElementById('btn-exp').classList.remove('on');
 }
@@ -654,10 +786,74 @@ function fab(msg){
   else{f.classList.remove('on')}
 }
 
+/* ── LÓGICA DA ABA E-MAILS ── */
+let eq='';
+function onESearch(el){
+  eq=el.value.toLowerCase().trim();
+  document.getElementById('ecx').classList.toggle('on',el.value.length>0);
+  renderE();
+}
+function clearES(){
+  const el=document.getElementById('esearch');
+  el.value='';eq='';
+  document.getElementById('ecx').classList.remove('on');
+  el.focus();renderE();
+}
+function cpE(btn,mail){
+  navigator.clipboard.writeText(mail).then(()=>{
+    const o=btn.innerHTML;btn.innerHTML='✓ Copiado';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('ok')},1800);
+  });
+}
+function renderE(){
+  const grid=document.getElementById('egrid');
+  const sorted=[...EMAIL_DATA].sort((a,b)=>a[0].localeCompare(b[0],'pt'));
+  const filtered=sorted.filter(([dept,mail])=>!eq||dept.toLowerCase().includes(eq)||mail.toLowerCase().includes(eq));
+
+  document.getElementById('esd').textContent=filtered.length;
+
+  if(!filtered.length){
+    grid.innerHTML=`<div class="empty">
+      <span class="empty-icon">🔍</span>
+      <div class="empty-title">Nenhum resultado encontrado</div>
+      <div class="empty-sub">Tente outro departamento ou e-mail</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=filtered.map(([dept,mail])=>`
+    <div class="card">
+      <div class="card-head email-card-head" style="cursor:default">
+        <div class="dept-icon">📧</div>
+        <span class="dept-name">${dept}</span>
+      </div>
+      <div class="card-body" style="display:block">
+        <div class="erow">
+          <div class="email-icon">✉️</div>
+          <a class="email-addr" href="mailto:${mail}">${mail}</a>
+          <button class="copy-btn" onclick="cpE(this,'${mail}')">⎘ Copiar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setTab(t){
+  const isR=t==='ramais';
+  document.getElementById('view-ramais').style.display=isR?'':'none';
+  document.getElementById('view-emails').style.display=isR?'none':'';
+  document.getElementById('tabbtn-ramais').classList.toggle('on',isR);
+  document.getElementById('tabbtn-emails').classList.toggle('on',!isR);
+}
+
 const d=new Date();
 document.getElementById('header-date').textContent=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
 
+document.getElementById('tcr').textContent=Object.keys(DATA).length;
+document.getElementById('tce').textContent=EMAIL_DATA.length;
+
 buildChips();render();
+renderE();
 </script>
 </body>
 </html>
